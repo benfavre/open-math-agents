@@ -53,9 +53,8 @@ theorem OMA.solution : Erdos409.erdos_409.parts.i.isLittleO.answer = OMA.answer 
   filter_upwards [Filter.eventually_ge_atTop (⌈16 / ε ^ 2⌉₊ + 1)] with n hn
   obtain ⟨i, hi, hip⟩ := Erdos409Sqrt.exists_iter_prime n (by omega)
   have hle := (h n (by omega)).2 hip
-  have hsq : (c n : ℝ) ^ 2 ≤ 16 * n := by
-    exact_mod_cast (show c n ^ 2 ≤ 16 * n by rw [sq]; exact (Nat.mul_le_mul hle hle).trans hi)
+  have hsq : (c n : ℝ) ^ 2 ≤ 16 * n := by norm_cast; nlinarith [Nat.mul_le_mul hle hle]
   have h16 : 16 ≤ n * ε ^ 2 := (div_le_iff₀ (sq_pos_of_pos hε)).1 <|
-    (Nat.le_ceil (16 / ε ^ 2)).trans (show (⌈16 / ε ^ 2⌉₊ : ℝ) ≤ n by exact_mod_cast (by omega : ⌈16 / ε ^ 2⌉₊ ≤ n))
-  simp only [OMA.answer, Real.norm_eq_abs, abs_of_nonneg (Nat.cast_nonneg (α := ℝ) _)]
-  nlinarith [mul_pos hε (show (0 : ℝ) < n by exact_mod_cast (show 0 < n by omega))]
+    (Nat.le_ceil _).trans (by norm_cast; omega)
+  simp only [OMA.answer, Real.norm_natCast]
+  nlinarith [mul_pos hε (by norm_cast; omega : (0 : ℝ) < n)]
